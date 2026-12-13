@@ -196,7 +196,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:34px
 </section>
 
 <section class="page" id="p-people">
-  <div class="ph"><div class="eye">인물</div><h2>인물 도감</h2><p>카드를 누르면 감정별 일러스트를 넘겨 볼 수 있어요. 이미지 왼쪽 아래 글자는 등급이에요.</p></div>
+  <div class="ph"><div class="eye">인물</div><h2>인물 도감</h2><p>카드를 누르면 감정별 일러스트를 넘겨 볼 수 있어요. 이미지 왼쪽 아래는 등급이에요.</p></div>
   <input class="search" id="q" type="search" placeholder="이름이나 칭호로 찾기" aria-label="이름이나 칭호로 찾기">
   <div class="chips" id="pchips"></div>
   <p class="count" id="pcount"></p>
@@ -281,7 +281,7 @@ function renderSchool(){
    <div class="card"><h4>기술</h4><ul class="sk">${s.sk.map(k=>`<li><b>${esc(k[0])}</b><span>${esc(k[1])}</span></li>`).join('')}</ul>
    <h4 style="margin-top:22px">소속 인물 <span style="font:400 12px var(--sans);color:var(--dim)">${ppl.length}명</span></h4><div class="who">${ppl.map(c=>`<button data-c="${c[0]}"><img src="${img(c[0],'base')}" alt="" loading="lazy"><span>${esc(c[2])}</span></button>`).join('')}</div></div>`;
 }
-$('gtable').innerHTML='<tr><th>등급</th><th>칭호</th><th>위상</th></tr>'+['초','중','상','성','왕','제','신'].map((g,i)=>`<tr><td><span class="gb g${g}" style="position:static;display:inline-grid">${g}</span></td><td>${i<3?'—':S.map(s=>s.t[i-3]).join(' · ')}</td><td>${GDESC[g]}</td></tr>`).join('');
+$('gtable').innerHTML='<tr><th>등급</th><th>칭호</th><th>위상</th></tr>'+['초','중','상','성','왕','제','신'].map((g,i)=>`<tr><td><span class="gb g${g}" style="position:static;display:inline-grid">${g}급</span></td><td>${i<3?'—':S.map(s=>s.t[i-3]).join(' · ')}</td><td>${GDESC[g]}</td></tr>`).join('');
 $('ring').innerHTML=['k','h','y','p','k'].map(id=>`<b style="--c:${SN[id].c}">${SN[id].n}</b>`).join('<i>→</i>');
 $('ctable').innerHTML='<tr><th>유리</th><th>불리</th><th>이유</th></tr>'+[['k','h','속임수를 준비할 틈도 없이 연격으로 몰아친다.'],['h','y','가짜 공격으로 흘리기를 유도한 뒤 빈틈을 찌른다.'],['y','p','모든 힘을 실은 일격일수록 흘린 뒤 빈틈이 크다.'],['p','k','가벼운 연격으로는 버티는 몸을 못 뚫고, 한 번 맞으면 끝난다.']].map(r=>`<tr><td style="color:${SN[r[0]].c}">${SN[r[0]].n}</td><td style="color:${SN[r[1]].c}">${SN[r[1]].n}</td><td>${r[2]}</td></tr>`).join('');
 
@@ -297,7 +297,7 @@ function renderPeople(){
   document.querySelectorAll('[data-pf]').forEach(b=>b.classList.toggle('on',b.dataset.pf===pf));
   $('pcount').textContent=`${list.length}명`;
   $('groups').innerHTML=S.map(s=>{const g=ord.filter(c=>c[1]===s.id);if(!g.length)return'';
-    return `<div class="grp" style="--c:${s.c}"><h3>${s.n}<span>${s.h} · ${g.length}명</span></h3><div class="pgrid">${g.map(c=>`<button class="pc" data-i="${ord.indexOf(c)}" aria-label="${esc(c[2])} 보기"><div class="im"><img src="${img(c[0],'base')}" alt="" loading="lazy"><span class="gb g${c[4]}">${c[4]}</span></div><div class="tx"><h4>${esc(c[2])}</h4><small>${esc(c[5]||c[4]+'급')} · ${esc(c[7])}</small></div></button>`).join('')}</div></div>`}).join('')||'<p class="count">찾는 인물이 없어요.</p>';
+    return `<div class="grp" style="--c:${s.c}"><h3>${s.n}<span>${s.h} · ${g.length}명</span></h3><div class="pgrid">${g.map(c=>`<button class="pc" data-i="${ord.indexOf(c)}" aria-label="${esc(c[2])} 보기"><div class="im"><img src="${img(c[0],'base')}" alt="" loading="lazy"><span class="gb g${c[4]}">${c[4]}급</span></div><div class="tx"><h4>${esc(c[2])}</h4><small>${esc(c[5]||c[4]+'급')} · ${esc(c[7])}</small></div></button>`).join('')}</div></div>`}).join('')||'<p class="count">찾는 인물이 없어요.</p>';
 }
 $('groups').addEventListener('click',e=>{const b=e.target.closest('.pc');if(b)openP(+b.dataset.i)});
 
@@ -311,7 +311,7 @@ const dlg=$('dlg');
 function showEmo(c,k){$('dImg').src=img(c[0],k);$('dImg').alt=`${c[2]} ${EMO.find(x=>x[0]===k)[1]}`;$('dStrip').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.e===k))}
 function openP(i){
   cur=(i+shown.length)%shown.length;const c=shown[cur],s=SN[c[1]];
-  $('dG').className='gb g'+c[4];$('dG').textContent=c[4];$('dLab').textContent=c[2];$('dLabS').textContent=s.n+' · '+gname(c);
+  $('dG').className='gb g'+c[4];$('dG').textContent=c[4]+'급';$('dLab').textContent=c[2];$('dLabS').textContent=s.n+' · '+gname(c);
   $('dName').textContent=c[2];$('dSub').textContent=[s.n,gname(c),c[7]].join(' · ');
   const rows=[['유파',s.n+' ('+s.h+')'],['등급',gname(c)],['성별',c[3]],['성격',c[6]],['신분',c[7]],['주 무대',c[8]],['외형',c[9]]];
   $('dList').innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('');

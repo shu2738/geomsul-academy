@@ -60,7 +60,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;margin:0}
 /* 홈 */
 .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center;min-height:calc(100svh - 200px)}
 .brand{margin:22px 0 0;font:900 clamp(56px,9vw,120px)/1 var(--en);color:#f4eee2;letter-spacing:.01em;white-space:nowrap}
-.brand .e{display:inline-block;font-size:1.22em;line-height:.8;animation:ecol 4s steps(1) infinite;text-shadow:0 0 28px currentColor}
+.brand .e{display:inline-block;font-size:1.22em;line-height:.8;color:var(--y);transition:color .2s;text-shadow:0 0 28px currentColor}
 @keyframes ecol{0%{color:var(--y)}25%{color:var(--k)}50%{color:var(--h)}75%{color:var(--p)}}
 .brand2{display:flex;align-items:center;gap:22px;margin:14px 0 26px;font:700 clamp(20px,2.6vw,32px) var(--en);letter-spacing:.32em;color:#f4eee2}
 .brand2 i{flex:1;height:1px;background:rgba(236,230,220,.55)}
@@ -193,7 +193,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:34px
       <p class="hanja"><b>快</b><b>流</b><b>幻</b><b>破</b></p>
       <div class="row"><a class="cta" href="#people">인물 보기</a><a class="ghost" href="#schools">유파 알아보기</a></div>
     </div>
-    <a class="cover" href="#people" aria-label="인물 보기"><img src="img/cover.gif" alt="이터널 검술 아카데미 표지" width="600" height="900"><span class="cn tl"></span><span class="cn tr"></span><span class="cn bl"></span><span class="cn br"></span></a>
+    <a class="cover" href="#people" aria-label="인물 보기"><img id="cvimg" src="img/cv0.jpg" alt="이터널 검술 아카데미 표지" width="600" height="900"><span class="cn tl"></span><span class="cn tr"></span><span class="cn bl"></span><span class="cn br"></span></a>
   </div>
   <div class="sec">
     <h3>4대 유파</h3>
@@ -344,5 +344,6 @@ $('lbX').onclick=()=>lb.close();lb.addEventListener('click',e=>{if(e.target===lb
 renderSchool();renderPeople();route();
 }
 </script>
+<script>(()=>{const c=['--y','--k','--h','--p'],im=document.getElementById('cvimg'),e=document.querySelector('.brand .e');if(!im||!e)return;for(let i=1;i<4;i++)new Image().src='img/cv'+i+'.jpg';let i=0;setInterval(()=>{i=(i+1)%4;im.src='img/cv'+i+'.jpg';e.style.color='var('+c[i]+')'},1000)})();</script>
 </body>
 </html>

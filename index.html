@@ -237,7 +237,8 @@ const S=[
  {id:'y',n:'유신류',h:'流神流',ch:'流',c:'var(--y)',m:'흘리기·반격',q:'흐르는 것은 부러지지 않는다.',d:'적의 공격을 흘려내는 유파다. 힘으로 맞서지 않고, 상대의 힘을 비껴 보낸 뒤 그 빈틈을 찌른다.',f:'먼저 공격하지 않는다. 칼날의 각도와 몸의 회전으로 공격을 미끄러지듯 흘린다. 상대가 강할수록 흘린 뒤 생기는 빈틈도 커진다. 기사단과 호위 무사가 많이 배운다.',w:'상대가 먼저 오지 않으면 할 수 있는 게 적다. 거리를 두고 기다리는 적이나 원거리 공격에 약하다.',t:['유성','유왕','유제','유신'],sk:[['유검(流劍)','공격을 칼날로 받아 옆으로 흘려보내는 기본기'],['역류(逆流)','흘린 힘을 그대로 되돌려 베는 카운터'],['와류(渦流)','상대의 무기를 휘감아 빼앗거나 균형을 무너뜨리는 기술'],['명경(明鏡)','어떤 연격이든 전부 흘려내는 오의. 제급 이상만 도달한다.']]},
  {id:'h',n:'환신류',h:'幻神流',ch:'幻',c:'var(--h)',m:'변칙·실전',q:'보이는 칼은 미끼다.',d:'변칙적인 검술의 유파다. 이기는 방법은 가리지 않는다.',f:'페이크, 시선 유도, 모래 뿌리기, 숨긴 단검까지 다 쓴다. 무기도 가리지 않는다. 정통 유파들은 검술이 아니라 잔꾀라며 깔보지만, 실전에서는 가장 무서운 유파다. 용병이나 암살자 출신이 많다.',w:'수법을 간파당하면 정면 승부 실력이 다른 유파보다 떨어지는 경우가 많다.',x:'환신의 별칭은 무면(無面). 역대 환신은 정체가 알려지지 않은 경우가 많다.',t:['환성','환왕','환제','환신'],sk:[['허상(虛像)','몸동작으로 공격 방향을 속이는 기본기'],['그림자 바꾸기','순간적으로 위치를 바꿔 등 뒤를 잡는 보법'],['천의 칼날','몸 곳곳에 숨긴 무기를 연달아 꺼내 쓰는 연격']]},
  {id:'p',n:'파신류',h:'破神流',ch:'破',c:'var(--p)',m:'일격필살',q:'두 번째 칼은 필요 없다.',d:'한 방에 모든 걸 거는 유파다. 온몸의 힘을 단 한 번의 일격에 모아 무엇이든 부순다.',f:'대검이나 무거운 도를 주로 쓴다. 자세를 잡고 힘을 모은 뒤 단 한 번 휘두른다. 막아도 무기째, 방패째, 성벽째 부서진다.',w:'힘을 모으는 동안 빈틈이 크고, 빗나가면 다음이 없다. 빠르게 몰아치는 상대나 흘려내는 상대에게 약하다.',t:['파성','파왕','파제','파신'],sk:[['축(蓄)','호흡과 자세로 힘을 끌어모으는 기본기. 모을수록 일격이 무거워진다.'],['단(斷)','칼집이나 등 뒤에서 한 번에 내리치는 기본 일격'],['붕산(崩山)','땅을 내려쳐 충격파로 주변을 무너뜨리는 기술'],['파천(破天)','목숨까지 실어 휘두르는 오의. 쓰고 나면 한동안 움직이지 못한다.']]}];
-const SN=Object.fromEntries(S.map(s=>[s.id,s]));
+const STAFF={id:'x',n:'교직원',h:'敎職員',ch:'師',c:'var(--gold)',t:['','','','']};const SA=[...S,STAFF];
+const SN=Object.fromEntries(SA.map(s=>[s.id,s]));
 const GR=['신','제','왕','성','상','중','초'];
 const GDESC={'초':'기본 자세와 기본기를 익힌 입문자','중':'일반 병사나 경비병 수준','상':'숙련 기사, 실력 있는 모험가 수준','성':'한 지방에 이름이 알려진 실력자','왕':'한 나라에서 손꼽히는 검사','제':'대륙에 몇 명 없는 괴물, 유파의 기둥','신':'유파의 정점이자 얼굴, 유파당 한 명'};
 // [id, 유파, 이름, 성별, 등급, 칭호, 성격, 신분, 주 무대, 외형]
@@ -263,13 +264,14 @@ const C=[
 ['s19','k','이스벨','여','신','제7대 쾌신','오만','쾌신류 유파주','새벽의 수련장','은백색 숏컷과 긴 옆 땋은 머리, 금빛 눈, 흰 금장 코트, 쌍검'],
 ['s20','y','오필리아','여','신','제4대 유신','쿨','유신류 유파주','산사 도장','흰 끈으로 묶은 긴 흑발 로우 포니테일, 회색 눈, 남색 하오리, 도'],
 ['s21','h','환신','여','신','환신 (무면)','장난','환신류 유파주 · 이름 불명','안개 낀 동방 골목','흰 속머리의 긴 흑발, 눈을 가린 앞머리, 붉은 부적 끈을 단 검회색 동방 코트'],
-['s22','p','브륀힐데','여','신','제11대 파신','쿨','파신류 유파주','폐허 콜로세움','진홍색 긴 머리, 호박색 눈, 콧등 흉터, 거대한 견갑의 중갑 코트, 대검']];
+['s22','p','브륀힐데','여','신','제11대 파신','쿨','파신류 유파주','폐허 콜로세움','진홍색 긴 머리, 호박색 눈, 콧등 흉터, 거대한 견갑의 중갑 코트, 대검'],
+['s23','x','그레타','여','—','학사관','다정','생활 담당 교사','학사관 사무실','오른쪽 사이드 번을 묶은 허리까지 오는 흑발, 일자 앞머리, 초록 눈, 눈 밑 점, 민소매 흰 셔츠와 검은 넥타이, 하이웨이스트 치마']];
 const EMO=[['base','기본'],['smile','미소'],['surprise','놀람'],['sad','슬픔'],['angry','화남'],['question','의문'],['shy','부끄'],['fear','두려움'],['scorn','경멸'],['kiss','키스'],['hurt','상처'],['love','애정'],['battle','전투']];
 const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const $=id=>document.getElementById(id);
 const img=(id,e)=>`img/${id}_${e}.webp`;
 const byG=(a,b)=>GR.indexOf(a[4])-GR.indexOf(b[4]);
-const glab=c=>{const k=['성','왕','제','신'].indexOf(c[4]);return k<0?c[4]+'급':SN[c[1]].t[k]};
+const glab=c=>{if(c[1]==='x')return c[5];const k=['성','왕','제','신'].indexOf(c[4]);return k<0?c[4]+'급':SN[c[1]].t[k]};
 const gname=c=>glab(c)+(c[5]&&c[5]!==glab(c)?' · '+c[5]:'');
 
 /* 라우팅 */
@@ -301,16 +303,16 @@ $('ctable').innerHTML='<tr><th>유리</th><th>불리</th><th>이유</th></tr>'+[
 
 /* 인물 */
 let pf='all',shown=[],cur=0;
-$('pchips').innerHTML=[['all','전체','var(--gold)']].concat(S.map(s=>[s.id,s.n,s.c])).map(([k,t,c])=>`<button class="chip" data-pf="${k}" style="--c:${c}">${t}</button>`).join('');
+$('pchips').innerHTML=[['all','전체','var(--gold)']].concat(SA.map(s=>[s.id,s.n,s.c])).map(([k,t,c])=>`<button class="chip" data-pf="${k}" style="--c:${c}">${t}</button>`).join('');
 $('pchips').addEventListener('click',e=>{const b=e.target.closest('[data-pf]');if(b){pf=b.dataset.pf;renderPeople()}});
 $('q').addEventListener('input',renderPeople);
 function renderPeople(){
   const q=$('q').value.trim();
   const list=C.filter(c=>(pf==='all'||c[1]===pf)&&(!q||c[2].includes(q)||c[5].includes(q)||SN[c[1]].n.includes(q))).sort(byG);
-  const ord=S.flatMap(s=>list.filter(c=>c[1]===s.id));shown=ord;
+  const ord=SA.flatMap(s=>list.filter(c=>c[1]===s.id));shown=ord;
   document.querySelectorAll('[data-pf]').forEach(b=>b.classList.toggle('on',b.dataset.pf===pf));
   $('pcount').textContent=`${list.length}명`;
-  $('groups').innerHTML=S.map(s=>{const g=ord.filter(c=>c[1]===s.id);if(!g.length)return'';
+  $('groups').innerHTML=SA.map(s=>{const g=ord.filter(c=>c[1]===s.id);if(!g.length)return'';
     return `<div class="grp" style="--c:${s.c}"><h3>${s.n}<span>${s.h} · ${g.length}명</span></h3><div class="pgrid">${g.map(c=>`<button class="pc" data-i="${ord.indexOf(c)}" aria-label="${esc(c[2])} 보기"><div class="im"><img src="${img(c[0],'base')}" alt="" loading="lazy"><span class="gb g${c[4]}">${glab(c)}</span></div><div class="tx"><h4>${esc(c[2])}</h4><small>${esc(c[5]&&c[5]!==glab(c)?c[5]:glab(c))} · ${esc(c[7])}</small></div></button>`).join('')}</div></div>`}).join('')||'<p class="count">찾는 인물이 없어요.</p>';
 }
 $('groups').addEventListener('click',e=>{const b=e.target.closest('.pc');if(b)openP(+b.dataset.i)});
@@ -327,9 +329,9 @@ function openP(i){
   cur=(i+shown.length)%shown.length;const c=shown[cur],s=SN[c[1]];
   $('dG').className='gb g'+c[4];$('dG').textContent=glab(c);$('dLab').textContent=c[2];$('dLabS').textContent=s.n+' · '+gname(c);
   $('dName').textContent=c[2];$('dSub').textContent=[s.n,gname(c),c[7]].join(' · ');
-  const rows=[['유파',s.n+' ('+s.h+')'],['등급',gname(c)],['성별',c[3]],['성격',c[6]],['학년·신분',c[7]],['주 무대',c[8]],['외형',c[9]]];
+  const rows=[[c[1]==='x'?'소속':'유파',s.n+' ('+s.h+')'],['등급',gname(c)],['성별',c[3]],['성격',c[6]],['학년·신분',c[7]],['주 무대',c[8]],['외형',c[9]]];
   $('dList').innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('');
-  $('dStrip').innerHTML=EMO.map(([k,l])=>`<button data-e="${k}"><img src="${img(c[0],k)}" alt="" loading="lazy"><span>${l}</span></button>`).join('');
+  $('dStrip').innerHTML=EMO.filter(([k])=>!(c[1]==='x'&&k==='battle')).map(([k,l])=>`<button data-e="${k}"><img src="${img(c[0],k)}" alt="" loading="lazy"><span>${l}</span></button>`).join('');
   showEmo(c,'base');$('dPrev').hidden=$('dNext').hidden=shown.length<2;
   if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
 }

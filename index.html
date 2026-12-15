@@ -271,8 +271,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&
 const $=id=>document.getElementById(id);
 const img=(id,e)=>`img/${id}_${e}.webp`;
 const byG=(a,b)=>GR.indexOf(a[4])-GR.indexOf(b[4]);
-const glab=c=>{if(c[1]==='x')return c[5];const k=['성','왕','제','신'].indexOf(c[4]);return k<0?c[4]+'급':SN[c[1]].t[k]};
-const gname=c=>glab(c)+(c[5]&&c[5]!==glab(c)?' · '+c[5]:'');
+const glab=c=>{if(c[1]==='x')return '-';const k=['성','왕','제','신'].indexOf(c[4]);return k<0?c[4]+'급':SN[c[1]].t[k]};
+const gname=c=>c[1]==='x'?c[5]:glab(c)+(c[5]&&c[5]!==glab(c)?' · '+c[5]:'');
 
 /* 라우팅 */
 const PAGES=['home','schools','people'];
@@ -329,7 +329,7 @@ function openP(i){
   cur=(i+shown.length)%shown.length;const c=shown[cur],s=SN[c[1]];
   $('dG').className='gb g'+c[4];$('dG').textContent=glab(c);$('dLab').textContent=c[2];$('dLabS').textContent=s.n+' · '+gname(c);
   $('dName').textContent=c[2];$('dSub').textContent=[s.n,gname(c),c[7]].join(' · ');
-  const rows=[[c[1]==='x'?'소속':'유파',s.n+' ('+s.h+')'],['등급',gname(c)],['성별',c[3]],['성격',c[6]],['학년·신분',c[7]],['주 무대',c[8]],['외형',c[9]]];
+  const rows=[[c[1]==='x'?'소속':'유파',s.n+' ('+s.h+')'],['등급',c[1]==='x'?'-':gname(c)],['성별',c[3]],['성격',c[6]],['학년·신분',c[7]],['주 무대',c[8]],['외형',c[9]]];
   $('dList').innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('');
   $('dStrip').innerHTML=EMO.filter(([k])=>!(c[1]==='x'&&k==='battle')).map(([k,l])=>`<button data-e="${k}"><img src="${img(c[0],k)}" alt="" loading="lazy"><span>${l}</span></button>`).join('');
   showEmo(c,'base');$('dPrev').hidden=$('dNext').hidden=shown.length<2;
